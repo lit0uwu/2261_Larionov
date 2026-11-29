@@ -22,7 +22,7 @@ public:
       std::cout << "address of lenght " << &lenght << "\n";
       std::cout << "address of width " << &width << "\n";
       std::cout << "address of height " << &height << "\n";
-      std::cout << "address of static field objectCount " << &lenght << "\n";
+      std::cout << "address of static field objectCount " << &objectCount << "\n";
     }
 };
 

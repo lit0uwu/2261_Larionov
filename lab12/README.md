@@ -192,7 +192,7 @@ public:
       std::cout << "address of lenght " << &lenght << "\n";
       std::cout << "address of width " << &width << "\n";
       std::cout << "address of height " << &height << "\n";
-      std::cout << "address of static field objectCount " << &lenght << "\n";
+      std::cout << "address of static field objectCount " << &objectCount << "\n";
     }
 };
 
@@ -214,12 +214,58 @@ int main(){
 
 ```
 
+![Вывод](04/04.png)  
+
+Статическое поле objectCount общее для всего класса и лежит в статической памяти, поэтому его адрес не меняется у разных объектов, а у остальные поля уникальны для каждого экземпляра и располагаются там где создан объект  
+
 ---
 
 ### Задание 5 **(2)**
 
 *Напишите программу, которая продемонстрирует разницу между
 присваиванием* ```x=y``` *и* ```*x=*y```.
+
+---
+
+## Решение  
+
+```
+#include <iostream>
+
+int main() {
+    int a = 10;
+    int b = 20;
+
+    int* x = &a;
+    int* y = &b;
+
+    std::cout << "До:\n";
+    std::cout << "a = " << a << ", b = " << b << "\n";
+    std::cout << "x -> " << x << " (a), y -> " << y << " (b)\n\n";
+
+    x = y;
+
+    std::cout << "После x = y:\n";
+    std::cout << "a = " << a << ", b = " << b << "\n";
+    std::cout << "*x = " << *x << ", x == y: " << (x == y) << "\n\n";
+
+    x = &a;
+    a = 10;
+    b = 20;
+
+    *x = *y;
+
+    std::cout << "После *x = *y:\n";
+    std::cout << "a = " << a << ", b = " << b << "\n";
+    std::cout << "x == &a: " << (x == &a) << ", x == y: " << (x == y) << "\n";
+
+    return 0;
+}
+```
+
+![Вывод](05/05.png)  
+
+---
 
 ### Задание 6 **(3)**
 
@@ -318,6 +364,41 @@ print(r.square())
 
 *Проверьте работоспособность функции.*
 
+---
+
+## Решение  
+
+```
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return '(' + str(self.x) + ', ' + str(self.y) + ')'
+
+
+class Rectangle:
+    def __init__(self, a, b):
+        self.topleft = a
+        self.bottomright = b
+
+    def __str__(self):
+        return '|' + str(self.topleft) + '-' + str(self.bottomright) + '|'
+
+    def square(self):
+        return abs((self.topleft.x - self.bottomright.x) *
+                   (self.topleft.y - self.bottomright.y))
+
+
+a = Point(10, 5)
+print(a)
+r = Rectangle(Point(0, 10), Point(10, 0))
+print(r)
+print(r.square())
+```
+
+
 ### Задание 10 **(2)**
 
 *Добавьте в программу класс* **Segment** *с двумя полями типа*
@@ -332,3 +413,70 @@ print(r.square())
 на* **Segment**.
 
 *Проверьте работу методов до и после изменения типа.*
+
+---
+
+## Решение  
+
+```
+import math
+
+
+class Point:
+    def __init__(self, x, y):
+        self.x = x
+        self.y = y
+
+    def __str__(self):
+        return '(' + str(self.x) + ', ' + str(self.y) + ')'
+
+
+class Rectangle:
+    def __init__(self, a, b):
+        self.topleft = a
+        self.bottomright = b
+
+    def __str__(self):
+        return '|' + str(self.topleft) + '-' + str(self.bottomright) + '|'
+
+    def square(self):
+        return abs((self.topleft.x - self.bottomright.x) *
+                   (self.topleft.y - self.bottomright.y))
+
+
+class Segment:
+    def __init__(self, p1, p2):
+        self.p1 = p1
+        self.p2 = p2
+
+    def __str__(self):
+        return '[' + str(self.p1) + '-' + str(self.p2) + ']'
+
+    def length(self):
+        return math.hypot(self.p1.x - self.p2.x, self.p1.y - self.p2.y)
+
+
+s = Segment(Point(0, 0), Point(3, 4))
+print(s)
+print(s.length())
+
+r = Rectangle(Point(0, 10), Point(10, 0))
+print(type(r).__name__)
+print(r)
+print(r.square())
+
+r.p1, r.p2 = r.topleft, r.bottomright
+del r.topleft, r.bottomright
+r.__class__ = Segment
+
+print(type(r).__name__)
+print(r)
+print(r.length())
+
+try:
+    print(r.square())
+except AttributeError as e:
+    print('Ошибка:', e)
+```
+
+![Вывод](10/10.png)
