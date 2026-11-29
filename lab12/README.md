@@ -285,6 +285,49 @@ private :
 * *работала инициализация* ```rational r(-2, 3);```
 * *работала инициализация* ```rational t = r;```
 
+---
+
+## Решение  
+
+```
+#include <iostream>
+
+class rational {
+private:
+    long long nom;
+    unsigned long long denom;
+
+public:
+    rational() : nom(0), denom(1) {}
+
+    rational(long long n) : nom(n), denom(1) {}
+
+    rational(long long n, unsigned long long d) : nom(n), denom(d) {}
+
+    rational(const rational& other) : nom(other.nom), denom(other.denom) {}
+
+    void print() const {
+        std::cout << nom << "/" << denom << "\n";
+    }
+};
+
+int main() {
+    rational a;
+    rational b = 3;
+    rational c(-2, 3);
+    rational d = c;
+
+    a.print();
+    b.print();
+    c.print();
+    d.print();
+}
+```
+
+![Вывод](06/06.png)
+
+---
+
 ### Задание 7 **(2)**
 
 *Напишите программу на Python в которой будет определяться
@@ -310,6 +353,8 @@ class Point:
 a = Point(10, 5)
 print(a)
 ```
+
+![Вывод](07/07.png)  
 
 ---
 
@@ -352,6 +397,8 @@ Rectangle.square = lambda self : abs((self.topleft.x - self.bottomright.x) * \
 
 print(r.square())
 ```
+
+![Вывод](08/08.png)  
 
 ---
 
@@ -398,6 +445,9 @@ print(r)
 print(r.square())
 ```
 
+![Вывод](09/09.png)  
+
+---
 
 ### Задание 10 **(2)**
 
