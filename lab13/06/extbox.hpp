@@ -1,3 +1,4 @@
+#pragma once
 #include "box.hpp"
 
 class extbox: public box {
@@ -7,9 +8,9 @@ public:
     extbox(double _length, double _width, double _height, double _thickness):
         box(_length, _width, _height), thickness(_thickness) {
     }
-    double volume();
-    void addr();
-    void print();
+    double volume() override;
+    void addr() override;
+    void print() override;
 };
 
 double extbox::volume() {

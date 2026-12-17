@@ -17,6 +17,7 @@ public:
 };
 
 double box::volume() {
+    std::cout << "box::volume" << std::endl;
     return length * width * height;
 }
 

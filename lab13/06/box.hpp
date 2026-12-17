@@ -10,9 +10,9 @@ protected:
 public:
     box(double _length, double _width, double _height)
         : length(_length), width(_width), height(_height) {}
+    virtual ~box() {}
 
     virtual double volume();
-    virtual double surface();
     virtual void addr();
     virtual void print();
 };
@@ -20,11 +20,6 @@ public:
 double box::volume() {
     return length * width * height;
 }
-
-double box::surface() {
-    return 2*(length * width * length * height * width * height);
-}
-
 
 void box::addr() {
     std::cout << "length = " << &length << std::endl;

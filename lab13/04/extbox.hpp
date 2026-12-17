@@ -1,3 +1,4 @@
+#pragma once
 #include "box.hpp"
 
 class extbox: public box {
@@ -13,6 +14,7 @@ public:
 };
 
 double extbox::volume() {
+    std::cout << "extbox::volume" << std::endl;
     return (length - 2*thickness) * (width - 2*thickness) * (height - 2*thickness);
 }
 

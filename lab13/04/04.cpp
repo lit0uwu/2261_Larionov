@@ -11,5 +11,7 @@ int main() {
     std::cout << "volume = " << b.volume() << std::endl;
     std::cout << "volume = " << x->volume() << std::endl;
     std::cout << "volume = " << y->volume() << std::endl;
+    delete x;
+    delete y;
     return 0;
 }
